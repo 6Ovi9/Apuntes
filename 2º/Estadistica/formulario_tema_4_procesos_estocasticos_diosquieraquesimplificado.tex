@@ -1,0 +1,121 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+
+\geometry{top=1.1cm, bottom=1.1cm, left=1.3cm, right=1.3cm}
+
+\definecolor{primary}{HTML}{1E3A8A}
+\definecolor{secondary}{HTML}{0F766E}
+\definecolor{accent}{HTML}{B45309}
+\definecolor{rojo}{HTML}{B91C1C}
+\definecolor{bglight}{HTML}{F8FAFC}
+
+\tcbuselibrary{skins, breakable}
+
+\newtcolorbox{minibox}[2]{
+	enhanced, breakable,
+	colback=#2!4!white, colframe=#2, colbacktitle=#2, coltitle=white,
+	fonttitle=\bfseries\sffamily\small, title={#1},
+	boxrule=0.6pt, arc=2mm, left=6pt, right=6pt, top=3pt, bottom=3pt,
+	toptitle=1.5pt, bottomtitle=1.5pt
+}
+
+% Etiquetas rápidas: qué está en TABLAS.pdf y qué memorizar
+\newcommand{\tablas}{\textcolor{secondary}{\textsf{\bfseries\scriptsize [EN TABLAS]}}}
+\newcommand{\memo}{\textcolor{rojo}{\textsf{\bfseries\scriptsize [MEMORIZAR]}}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.1em, itemsep=1.8pt, topsep=2pt, parsep=0pt}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\begin{document}
+	
+	\begin{tcolorbox}[enhanced, colback=primary, colframe=primary, arc=2.5mm, boxrule=0pt,
+		top=4pt, bottom=4pt, left=10pt, right=10pt, halign=center]
+		{\color{white}\large\bfseries\sffamily TEMA 4: LO MÍNIMO IMPRESCINDIBLE (SIN PAJA)}\\[1pt]
+		{\color{white!80!primary}\footnotesize\sffamily Separado en lo que viene en TABLAS.pdf vs. lo que debes memorizar}
+	\end{tcolorbox}
+	
+	\vspace{3pt}
+	
+	% ===================== BLOQUE 0 =====================
+	\begin{minibox}{0. Base obligatoria de Temas 2 y 3 (reglas que no puedes fallar) \ -- \ [MEMORIZAR]}{rojo}
+		\begin{itemize}
+			\item \textbf{Esperanza discreta (si $X$ no está en TABLAS):} $\E[X] = \sum x \cdot p_X(x)$ \quad y \quad $\E[X^2] = \sum x^2 \cdot p_X(x)$.
+			\item \textbf{Fórmula puente de la varianza:} $\Var(X) = \E[X^2] - (\E[X])^2$ \quad (despejada: $\E[X^2] = \Var(X) + (\E[X])^2$).
+			\item \textbf{Sacar constantes de $\E[\cdots]$:} todo lo que NO es la variable aleatoria ($t, s, e^{-t}, \cos(2\pi s)$) sale fuera multiplicando.
+			\item \textbf{Suma de $n$ variables IID:} $\E\!\left[\sum_{k=1}^n X_k\right] = n\,\E[X]$ \quad y \quad $\Var\!\left(\sum_{k=1}^n X_k\right) = n\,\Var(X)$.
+			\item \textbf{Probabilidad condicionada:} $P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$.
+			\item \tablas\ \textbf{Ya lo tienes en TABLAS.pdf:} fórmulas de $p(x)$ / $f(x)$, media $\E[X]$ y varianza $\Var(X)$ de Binomial, Poisson, Uniforme, Exponencial y Normal, además de la tabla de $N(0,1)$.
+		\end{itemize}
+	\end{minibox}
+	
+	\vspace{3pt}
+	
+	% ===================== BLOQUE 1 =====================
+	\begin{minibox}{1. Las 5 definiciones generales (sirven para cualquier proceso $\{X(t)\}$, con $s \le t$) \ -- \ [MEMORIZAR]}{primary}
+		\[
+		\begin{aligned}
+			m_X(t) &= \E[X(t)], & R_X(s,t) &= \E[X(s)X(t)], & C_X(s,t) &= R_X(s,t) - m_X(s)m_X(t), \\
+			\sigma_X^2(t) &= C_X(t,t), & \rho_X(s,t) &= \frac{C_X(s,t)}{\sigma_X(s)\,\sigma_X(t)}
+		\end{aligned}
+		\]
+		\emph{Nota:} Si ya tienes $C_X(s,t)$, despeja la autocorrelación: \textbf{$R_X(s,t) = C_X(s,t) + m_X(s)m_X(t)$}.
+	\end{minibox}
+	
+	\vspace{3pt}
+	
+	% ===================== BLOQUE 2 =====================
+	\begin{minibox}{2. Motor único para SUMA, POISSON y WIENER (te ahorra 12 fórmulas)}{secondary}
+		\memo\ Los tres parten de $0$ y tienen \textbf{incrementos independientes y estacionarios} $\implies$ son \textbf{Markovianos} y \textbf{NO son WSS/estacionarios}.
+		\begin{itemize}
+			\item \textbf{Paso 1 --- Media y varianza de cada uno:}
+			\begin{itemize}
+				\item \memo\ \textbf{Proceso de Suma} $S(n)=\sum_{k=1}^n X_k$: \quad $m_S(n) = n\mu_X$, \quad $\sigma_S^2(n) = n\sigma_X^2$.
+				\item \memo\ \textbf{Poisson:} solo saber que $N(t) \sim \mathcal{P}(\lambda t)$ \emph{(ajusta $\lambda$ a la unidad de $t$)}. \tablas\ $P(N(t)=k)$, $m_N(t)=\lambda t$ y $\sigma_N^2(t)=\lambda t$.
+				\item \memo\ \textbf{Wiener:} solo saber que $W(t) \sim N(0,\,\sigma\sqrt{t})$. \tablas\ $f_W(x)$, $m_W(t)=0$, $\sigma_W^2(t)=\sigma^2 t$ y tabla de $N(0,1)$.
+			\end{itemize}
+			\item \memo\ \textbf{Paso 2 --- Los otros 3 momentos salen SIEMPRE igual (para $s \le t$):}
+			\[
+			C(s,t) = \sigma^2(s) \text{ (instante pequeño)}, \qquad R(s,t) = C(s,t) + m(s)m(t), \qquad \rho(s,t) = \sqrt{\frac{s}{t}}
+			\]
+			\item \memo\ \textbf{Paso 3 --- Probabilidades (para $s < t$):}
+			\begin{itemize}
+				\item \textbf{Conjunta:} resta cada instante con el anterior y multiplica: $P(X(s)=a,\, X(t)=b) = P(X(s)=a)\,P(X(t-s)=b-a)$.
+				\item \textbf{Hacia delante ($P(\text{futuro}\mid\text{pasado})$):} resta y borra el pasado: $P(X(t)=b \mid X(s)=a) = P(X(t-s)=b-a)$.\\
+				\emph{En Wiener:} $P(W(t)>c \mid W(s)=a) = P\bigl(W(t-s) > c-a\bigr) = P\!\left(Z > \dfrac{c-a}{\sigma\sqrt{t-s}}\right)$ \tablas\ $Z \sim N(0,1)$.
+				\item \textbf{Hacia atrás ($P(\text{pasado}\mid\text{futuro})$):} usa condicionada/Bayes: $P(X(s)=a \mid X(t)=b) = \dfrac{P(X(s)=a)\,P(X(t-s)=b-a)}{P(X(t)=b)}$.
+			\end{itemize}
+		\end{itemize}
+	\end{minibox}
+	
+	\vspace{3pt}
+	
+	% ===================== BLOQUE 3 =====================
+	\begin{minibox}{3. Propiedades teóricas (4 frases de examen) + Telégrafo (único modelo aparte) \ -- \ [MEMORIZAR]}{accent}
+		\begin{itemize}
+			\item \textbf{WSS:} exige DOS cosas: (1) $m_X(t)$ constante (sin $t$) y (2) $R_X(s,t)$ o $C_X(s,t)$ solo depende de $(t-s)$.
+			\item \textbf{SSS vs WSS:} SSS $\implies$ WSS. Si \textbf{NO es WSS} $\implies$ \textbf{NO es SSS}. (Si es Gaussiano: WSS $\iff$ SSS).
+			\item \textbf{Incrementos independientes} (tramos disjuntos no se influyen) $\implies$ siempre es \textbf{Markoviano}.
+			\item \textbf{Incrementos estacionarios:} $X(t+h)-X(s+h)$ no depende de $h$ (solo de la duración $t-s$).
+		\end{itemize}
+		\vspace{2pt}\hrule\vspace{3pt}
+		\textbf{Telégrafo aleatorio} ($p = P(X(0)=1)$, tasa $\lambda$): \textbf{NO} tiene incrementos independientes; \textbf{SÍ} es Markoviano; solo es \textbf{WSS/SSS} si \textbf{$p = 1/2$}.
+		\begin{itemize}
+			\item \textbf{Paridad de cambios:} $P(N(t)\text{ par}) = \frac{1}{2}(1+e^{-2\lambda t})$, \quad $P(N(t)\text{ impar}) = \frac{1}{2}(1-e^{-2\lambda t})$.
+			\item \textbf{Transiciones ($s<t$):} mismo signo $\to$ $P(N(t-s)\text{ par})$; distinto signo $\to$ $P(N(t-s)\text{ impar})$.
+			\item \textbf{Distribución 1.er orden:} $P(X(t)=1) = \frac{1}{2} + (p-\frac{1}{2})e^{-2\lambda t}$ \quad y \quad $P(X(t)=-1) = 1 - P(X(t)=1)$.
+		\end{itemize}
+	\end{minibox}
+	
+\end{document}

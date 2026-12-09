@@ -1,0 +1,205 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+
+\geometry{top=1.3cm, bottom=1.3cm, left=1.4cm, right=1.4cm}
+
+% ---------- Colores ----------
+\definecolor{primary}{HTML}{1E3A8A}
+\definecolor{secondary}{HTML}{0F766E}
+\definecolor{accent}{HTML}{B45309}
+\definecolor{violeta}{HTML}{6D28D9}
+\definecolor{rojo}{HTML}{B91C1C}
+\definecolor{bglight}{HTML}{F8FAFC}
+\definecolor{muted}{HTML}{475569}
+
+\tcbuselibrary{skins, breakable}
+
+% ---------- Cajas ----------
+% Bloques generales: #1 = titulo
+\newtcolorbox{formulabox}[1]{
+	enhanced, breakable,
+	colback=bglight, colframe=primary, colbacktitle=primary, coltitle=white,
+	fonttitle=\bfseries\sffamily\small, title={#1},
+	boxrule=0.6pt, arc=2mm, left=6pt, right=6pt, top=3pt, bottom=3pt,
+	toptitle=1.5pt, bottomtitle=1.5pt
+}
+
+% Modelos: #1 = titulo, #2 = color
+\newtcolorbox{modelbox}[2]{
+	enhanced, breakable,
+	colback=#2!4!white, colframe=#2, colbacktitle=#2, coltitle=white,
+	fonttitle=\bfseries\sffamily\small, title={#1},
+	boxrule=0.6pt, arc=2mm, left=6pt, right=6pt, top=3pt, bottom=3pt,
+	toptitle=1.5pt, bottomtitle=1.5pt
+}
+
+% Cajita de consejo / regla: #1 = color, #2 = etiqueta
+\newtcolorbox{tip}[2]{
+	enhanced, breakable,
+	colback=#1!8!white, colframe=#1!70!white, boxrule=0pt, leftrule=2.5pt,
+	arc=0pt, sharp corners, left=6pt, right=4pt, top=2pt, bottom=2pt,
+	before skip=4pt, after skip=3pt,
+	before upper={\textbf{\sffamily\color{#1}#2}\ }
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.1em, itemsep=1.5pt, topsep=2pt, parsep=0pt, label=\textcolor{primary}{\textbullet}}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=1pt, topsep=1pt}
+
+% ---------- Macros ----------
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\begin{document}
+	
+	% ---------- Cabecera ----------
+	\begin{tcolorbox}[enhanced, colback=primary, colframe=primary, arc=2.5mm, boxrule=0pt,
+		top=5pt, bottom=5pt, left=10pt, right=10pt, halign=center]
+		{\color{white}\Large\bfseries\sffamily FORMULARIO DEFINITIVO\ --- TEMA 4: PROCESOS ESTOCÁSTICOS}\\[2pt]
+		{\color{white!80!primary}\small\sffamily Estadística (Grados TIC -- UAH) $\bullet$ Guía de referencia rápida para AEC}
+	\end{tcolorbox}
+	
+	\vspace{3pt}
+	
+	% ===================== BLOQUE 1 =====================
+	\begin{formulabox}{1. Momentos y funciones de un proceso $\{X(t)\}$ \ (para $s \le t$)}
+		\begin{itemize}
+			\item \textbf{Media:} $m_X(t) = \E[X(t)]$
+			\item \textbf{Autocorrelación:} $R_X(s, t) = \E[X(s)\, X(t)]$
+			\item \textbf{Autocovarianza:} $C_X(s, t) = R_X(s, t) - m_X(s)\,m_X(t)$
+			\item \textbf{Varianza:} $\sigma_X^2(t) = C_X(t, t) = \E[X(t)^2] - \bigl(m_X(t)\bigr)^2$
+			\item \textbf{Coeficiente de correlación:} $\rho_X(s, t) = \dfrac{C_X(s, t)}{\sigma_X(s)\,\sigma_X(t)}$
+		\end{itemize}
+		\begin{tip}{accent}{Truco}
+			Para procesos tipo $X(t) = U \cdot g(t)$: saca $g(t)$ y $g(s)$ fuera de $\E[\cdots]$ (son constantes respecto a la v.a.\ $U$).
+			Busca $\E[U]$ y $\Var(U)$ en la hoja de tablas y usa $\E[U^2] = \Var(U) + (\E[U])^2$.
+		\end{tip}
+	\end{formulabox}
+	
+	\vspace{3pt}
+	
+	% ===================== BLOQUE 2 =====================
+	\begin{formulabox}{2. Propiedades teóricas \ (preguntas de justificar)}
+		\begin{itemize}
+			\item \textbf{Estacionario de 1.er orden:} la distribución de $X(t)$ no depende de $t$.
+			\item \textbf{Estacionario en sentido amplio (WSS):} debe cumplir \textbf{ambas} condiciones:
+			\begin{enumerate}
+				\item Media constante: $m_X(t) = \mu$ (no depende de $t$).
+				\item $R_X(s, t)$ (o $C_X(s, t)$) depende \textbf{solo de $\tau = t - s$}, no de $s$ y $t$ por separado.
+			\end{enumerate}
+			\item \textbf{Estacionario en sentido estricto (SSS):} todas las distribuciones finito-dimensionales son invariantes ante desplazamientos temporales.
+			\emph{(SSS $\Rightarrow$ WSS; si NO es WSS $\Rightarrow$ NO es SSS.)}
+			\item \textbf{Incrementos independientes:} para $t_1 < t_2 \le t_3 < t_4$, $X(t_2)-X(t_1)$ y $X(t_4)-X(t_3)$ son independientes.
+			\item \textbf{Incrementos estacionarios:} la distribución de $X(t+h) - X(t)$ solo depende de $h$, no de $t$.
+			\item \textbf{Proceso de Markov:} el futuro solo depende del presente, no del pasado.
+		\end{itemize}
+		\begin{tip}{secondary}{Regla de oro}
+			Todo proceso con incrementos independientes es markoviano.
+		\end{tip}
+	\end{formulabox}
+	
+	\vspace{4pt}
+	
+	{\large\bfseries\sffamily\color{primary} 3. Los 4 modelos clásicos \ \normalfont\small\color{muted}(fórmulas directas)}\par\vspace{2pt}
+	
+	% ===================== MODELO A =====================
+	\begin{modelbox}{A) Proceso de Suma: $S(n)=\sum_{k=1}^{n} X_k$ \ ($X_k$ IID, media $\mu_X$, varianza $\sigma_X^2$)}{secondary}
+		\begin{itemize}
+			\item \textbf{Propiedades:} incrementos independientes y estacionarios $\Rightarrow$ markoviano. \textbf{NO} es WSS (media y varianza crecen con $n$).
+			\item \textbf{Momentos} ($n \le m$):
+			\[
+			\begin{aligned}
+				m_S(n) &= n\mu_X, & \sigma_S^2(n) &= n\sigma_X^2, & C_S(n,m) &= n\sigma_X^2,\\
+				R_S(n,m) &= n\sigma_X^2 + nm\mu_X^2, & \rho_S(n,m) &= \sqrt{\tfrac{n}{m}}
+			\end{aligned}
+			\]
+			\item \textbf{Probabilidad conjunta} ($n_1 < n_2 < n_3$):
+			\[
+			P\bigl(S(n_1)=a,\, S(n_2)=b,\, S(n_3)=c\bigr) = P(S(n_1)=a)\; P\bigl(S(n_2 - n_1) = b - a\bigr)\; P\bigl(S(n_3 - n_2) = c - b\bigr)
+			\]
+			\item \textbf{Casos particulares:}
+			\emph{Binomial} ($X_k \sim \mathrm{Ber}(p) \Rightarrow S(n) \sim B(n,p)$; $\mu_X=p$, $\sigma_X^2=pq$) y
+			\emph{paseo aleatorio} ($X_k \in \{-1,+1\}$; $\mu_X=p-q$, $\sigma_X^2=4pq$).
+		\end{itemize}
+	\end{modelbox}
+	
+	\vspace{3pt}
+	
+	% ===================== MODELO B =====================
+	\begin{modelbox}{B) Proceso de Poisson: $\{N(t)\}_{t \ge 0}$ con tasa $\lambda > 0$}{violeta}
+		\begin{itemize}
+			\item \textbf{Distribución:} $N(t) \sim \mathcal{P}(\lambda t)$, es decir, $P(N(t)=k) = \dfrac{e^{-\lambda t}(\lambda t)^k}{k!}$.
+			\emph{(Ajusta siempre $\lambda$ a la unidad de tiempo de $t$.)}
+			\item \textbf{Propiedades:} incrementos independientes y estacionarios $\Rightarrow$ markoviano. \textbf{NO} es WSS ni estacionario.
+			\item \textbf{Momentos} ($s \le t$):
+			\[
+			m_N(t) = \lambda t, \quad \sigma_N^2(t) = \lambda t, \quad C_N(s,t) = \lambda s, \quad R_N(s,t) = \lambda s + \lambda^2 st, \quad \rho_N(s,t) = \sqrt{\tfrac{s}{t}}
+			\]
+			\item \textbf{Probabilidades clave} ($s < t$ y $a \le b$):
+			\begin{itemize}
+				\item \emph{Conjunta:} $P(N(s)=a,\, N(t)=b) = P(N(s)=a)\; P\bigl(N(t-s) = b-a\bigr)$
+				\item \emph{Hacia delante:} $P(N(t)=b \mid N(s)=a) = P\bigl(N(t-s) = b-a\bigr)$
+				\item \emph{Hacia atrás (Bayes):} $P(N(s)=a \mid N(t)=b) = \dfrac{P(N(s)=a)\; P\bigl(N(t-s) = b-a\bigr)}{P(N(t)=b)}$
+			\end{itemize}
+		\end{itemize}
+	\end{modelbox}
+	
+	\vspace{3pt}
+	
+	% ===================== MODELO C =====================
+	\begin{modelbox}{C) Movimiento browniano / proceso de Wiener: $\{W(t)\}_{t \ge 0}$ con parámetro $\sigma > 0$}{primary}
+		\begin{itemize}
+			\item \textbf{Distribuciones} ($s < t$): $W(t) \sim N\bigl(0,\, \sigma\sqrt{t}\bigr)$ \quad e \quad incremento $W(t) - W(s) \sim N\bigl(0,\, \sigma\sqrt{t-s}\bigr)$.
+			\emph{(El 2.º parámetro es la desviación típica.)}
+			\item \textbf{Propiedades:} incrementos independientes y estacionarios $\Rightarrow$ markoviano. \textbf{NO} es WSS ni estacionario.
+			\item \textbf{Momentos} ($s \le t$):
+			\[
+			m_W(t) = 0, \qquad \sigma_W^2(t) = \sigma^2 t, \qquad C_W(s,t) = R_W(s,t) = \sigma^2 s, \qquad \rho_W(s,t) = \sqrt{\tfrac{s}{t}}
+			\]
+			\item \textbf{Densidad conjunta} ($s < t$):
+			\[
+			f_{W(s)W(t)}(x,y) = f_{W(s)}(x)\, f_{W(t)-W(s)}(y-x)
+			= \frac{1}{2\pi\sigma^2\sqrt{s(t-s)}}\, \exp\!\left( -\frac{x^2}{2\sigma^2 s} - \frac{(y-x)^2}{2\sigma^2(t-s)} \right)
+			\]
+			\item \textbf{Probabilidad condicionada} ($s < t$):
+			\[
+			P\bigl(W(t) > c \mid W(s) = a\bigr) = P\bigl(W(t) - W(s) > c - a\bigr) = P\!\left(Z > \frac{c - a}{\sigma\sqrt{t-s}}\right), \quad Z \sim N(0,1)
+			\]
+		\end{itemize}
+	\end{modelbox}
+	
+	\vspace{3pt}
+	
+	% ===================== MODELO D =====================
+	\begin{modelbox}{D) Telégrafo aleatorio: $\{X(t)\}_{t \ge 0}$, \ $p=P(X(0)=1)$, tasa $\lambda>0$}{accent}
+		\begin{itemize}
+			\item \textbf{Paridad de cambios} ($N(t) \sim \mathcal{P}(\lambda t)$):
+			$P(N(t)\text{ par}) = \tfrac{1}{2}\bigl(1 + e^{-2\lambda t}\bigr)$, \quad
+			$P(N(t)\text{ impar}) = \tfrac{1}{2}\bigl(1 - e^{-2\lambda t}\bigr)$.
+			\item \textbf{Distribución de 1.er orden:}
+			$P(X(t)=1) = \tfrac{1}{2} + \bigl(p - \tfrac{1}{2}\bigr)e^{-2\lambda t}$, \quad $P(X(t)=-1) = 1 - P(X(t)=1)$.
+			\item \textbf{Momentos} ($s \le t$):
+			\[
+			m_X(t) = (2p-1)\,e^{-2\lambda t}, \qquad R_X(s,t) = e^{-2\lambda (t-s)}
+			\]
+			\item \textbf{Propiedades:} \textbf{NO} tiene incrementos independientes. \textbf{SÍ} es markoviano.
+			Es estacionario (WSS y SSS) \textbf{solo si $p = 1/2$}.
+			\item \textbf{Transiciones} ($s < t$):
+			\begin{itemize}
+				\item \emph{Mismo signo:} $P(X(t)=\pm 1 \mid X(s)=\pm 1) = P(N(t-s)\text{ par}) = \tfrac{1}{2}\bigl(1 + e^{-2\lambda(t-s)}\bigr)$
+				\item \emph{Distinto signo:} $P(X(t)=\mp 1 \mid X(s)=\pm 1) = P(N(t-s)\text{ impar}) = \tfrac{1}{2}\bigl(1 - e^{-2\lambda(t-s)}\bigr)$
+			\end{itemize}
+		\end{itemize}
+	\end{modelbox}
+	
+\end{document}
